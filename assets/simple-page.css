@@ -73,6 +73,8 @@ nav { display: flex; align-items: center; gap: 26px; }
 .page strong { color: var(--ink); font-weight: 600; }
 .page em { color: var(--ink); }
 .page code { font-size: .9em; color: var(--teal-2); }
+.page blockquote { margin: 20px 0; padding: 18px 22px; border-left: 3px solid var(--teal); background: var(--glass); border-radius: 0 var(--radius) var(--radius) 0; font-size: 16px; line-height: 1.7; color: var(--ink); }
+.page blockquote small { display: block; margin-top: 8px; font-size: 14px; color: var(--muted); }
 
 /* Glass surfaces: tables, data cards, contact cards */
 .table-wrap, .data-card, .contact-card { background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(16px) saturate(120%); -webkit-backdrop-filter: blur(16px) saturate(120%); }
