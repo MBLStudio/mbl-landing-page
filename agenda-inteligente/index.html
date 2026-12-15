@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Agenda Inteligente para Empresas | MBL Studio</title>
-  <meta name="description" content="Software de agenda de citas para empresas: reservas online 24/7, recordatorios automáticos, sin llamadas ni papel. Acceso anticipado disponible. MBL Studio." />
+  <meta name="description" content="Agenda de citas para negocios: reservas a cualquier hora y recordatorios automáticos, sin llamadas. La desarrollamos en Palencia. Acceso anticipado abierto." />
   <link rel="canonical" href="https://mblcorporacion.es/agenda-inteligente/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -16,14 +16,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mblcorporacion.es/agenda-inteligente/" />
   <meta property="og:title" content="Agenda Inteligente para Empresas | MBL Studio" />
-  <meta property="og:description" content="Reservas online 24/7, recordatorios automáticos, sin llamadas ni papel. Acceso anticipado disponible." />
+  <meta property="og:description" content="Agenda de citas para negocios: reservas a cualquier hora y recordatorios automáticos, sin llamadas. La desarrollamos en Palencia. Acceso anticipado abierto." />
   <meta property="og:image" content="https://mblcorporacion.es/og-image.png" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="MBL Studio" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Agenda Inteligente | MBL Studio" />
-  <meta name="twitter:description" content="Reservas online 24/7 para tu negocio. Sin llamadas ni papel." />
+  <meta name="twitter:description" content="Agenda de citas para negocios: reservas a cualquier hora y recordatorios automáticos, sin llamadas. La desarrollamos en Palencia. Acceso anticipado abierto." />
   <meta name="twitter:image" content="https://mblcorporacion.es/og-image.png" />
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -53,8 +53,8 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Pueden los clientes reservar cita solos sin llamar?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Cada negocio tiene su propio enlace de reserva que puedes compartir por WhatsApp, Instagram o tu web. El cliente elige el servicio, el empleado y el horario disponible, y confirma en un clic. Sin llamadas, sin papel." }
+        "name": "¿Pueden los clientes reservar solos sin llamar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Cada negocio tiene su propio enlace de reserva que puedes compartir por WhatsApp, Instagram o tu web. El cliente elige el servicio, el empleado y el horario disponible, y confirma en un clic." }
       },
       {
         "@type": "Question",
@@ -64,12 +64,17 @@
       {
         "@type": "Question",
         "name": "¿Funciona para negocios con varios empleados?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Cada empleado tiene su propio calendario y disponibilidad. El cliente puede elegir con quién quiere la cita o dejarlo al azar." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Cada empleado tiene su propio calendario y disponibilidad. El cliente puede elegir con quién quiere la cita o dejarlo al sistema." }
       },
       {
         "@type": "Question",
         "name": "¿Cuándo estará disponible?",
-        "acceptedAnswer": { "@type": "Answer", "text": "La Agenda Inteligente está en desarrollo activo. Los negocios que se apunten ahora a la lista de acceso anticipado tendrán condiciones especiales de lanzamiento y acceso antes que nadie." }
+        "acceptedAnswer": { "@type": "Answer", "text": "La Agenda Inteligente está en desarrollo activo. Los negocios que se apunten ahora tendrán condiciones especiales de lanzamiento y acceso antes que nadie." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Es solo para negocios de Palencia?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Nosotros estamos en Palencia, pero la agenda funcionará por internet y podrá usarla un negocio de cualquier sitio de España." }
       }
     ]
   }
@@ -237,6 +242,11 @@
       html { scroll-behavior: auto; }
     }
     @media (max-width: 380px) { header .brand-name { display: none; } }   /* small phones: room for the header button */
+    .text { max-width: 44em; } .text p { font-size: 17px; color: var(--muted); line-height: 1.7; } .text p + p { margin-top: 14px; }
+    .text strong { color: var(--ink); font-weight: 600; }
+    .text a, .works a, .more-link a, .faq-a a { color: var(--teal-2); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(95, 214, 198, .35); }
+    .text a:hover, .works a:hover, .more-link a:hover, .faq-a a:hover { border-color: var(--teal-2); }
+    .more-link { margin-top: 30px; font-size: 16px; color: var(--muted); line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -292,7 +302,7 @@
         Tu agenda siempre llena,<br><em>tú sin el teléfono.</em>
       </h1>
       <p class="hero-sub">
-        Tus clientes reservan solos a cualquier hora. Tú recibes la cita confirmada, ellos reciben el recordatorio. Sin llamadas, sin papel, sin no-shows.
+        La agenda de citas que estamos desarrollando en Palencia: tus clientes reservan solos a cualquier hora, tú recibes la cita y ellos, el recordatorio. Sin llamadas y sin papel.
       </p>
       <div class="hero-actions">
         <a class="btn-primary" href="/diagnostico/">Apuntarme al acceso anticipado →</a>
@@ -399,6 +409,19 @@
   </div>
 </section>
 
+<!-- DE DÓNDE VIENE -->
+<section>
+  <div class="container">
+    <div class="section-label">De dónde viene</div>
+    <h2 class="section-title">No partimos <em>de cero.</em></h2>
+    <div class="text" style="margin-top:24px">
+      <p>Ya hacemos una herramienta que vive de las citas: <strong>AutoEs</strong>, nuestra aplicación para autoescuelas. Con ella se han dado más de 500 clases de prácticas. Puedes conocerla en <a href="https://autoes.es" target="_blank" rel="noopener">autoes.es</a>.</p>
+      <p>La Agenda Inteligente lleva esa idea a otros negocios que trabajan con hora: peluquerías, centros de estética, clínicas o talleres. Está en desarrollo, así que es buen momento para contarnos qué le pedirías tú.</p>
+      <p>¿No puedes esperar? Si necesitas resolver algo concreto ahora, lo estudiamos como <a href="/software-a-medida-palencia/">software a medida</a>. Y si lo que te falta es un sitio donde te encuentren, empieza por <a href="/pagina-web/">tu página web</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CÓMO FUNCIONA -->
 <section class="como">
   <div class="container">
@@ -461,6 +484,13 @@
         </div>
         <div class="faq-a">La Agenda Inteligente está en desarrollo activo. Los negocios que se apunten ahora tendrán condiciones especiales de lanzamiento y acceso antes que nadie.</div>
       </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h3>¿Es solo para negocios de Palencia?</h3>
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-a">No. Nosotros estamos en Palencia, pero la agenda funcionará por internet y podrá usarla un negocio de cualquier sitio de España.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -491,6 +521,8 @@
         <a href="/software-a-medida-palencia/">Software a medida en Palencia</a>
         <a href="/control-jornada/">Control de jornada</a>
         <a href="/empresas-limpieza/">Software para limpieza</a>
+        <a href="/empresas-transporte/">Webs para transporte</a>
+        <a href="/restaurantes/">Webs para restaurantes</a>
         <a href="/agenda-inteligente/">Agenda inteligente</a>
         <a href="/pagina-web/">Páginas web</a>
       </div>

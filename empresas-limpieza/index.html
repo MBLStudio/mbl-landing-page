@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Software para Empresas de Limpieza | MBL Studio</title>
-  <meta name="description" content="Software de gestión para empresas de limpieza: control de jornada con GPS, cuadrantes de turnos, partes de trabajo y cumplimiento legal. Hecho en Palencia. Presupuesto a medida." />
+  <title>Software para empresas de limpieza | MBL Studio, Palencia</title>
+  <meta name="description" content="Software para empresas de limpieza: fichaje desde el móvil, cuadrantes y Excel para la Inspección de Trabajo. Hecho en Palencia y en uso con 49 empleadas." />
   <link rel="canonical" href="https://mblcorporacion.es/empresas-limpieza/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -15,15 +15,15 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mblcorporacion.es/empresas-limpieza/" />
-  <meta property="og:title" content="Software para Empresas de Limpieza | MBL Studio" />
-  <meta property="og:description" content="Control de jornada con GPS, cuadrantes de turnos y partes de trabajo para empresas de limpieza. Presupuesto a medida." />
+  <meta property="og:title" content="Software para empresas de limpieza | MBL Studio, Palencia" />
+  <meta property="og:description" content="Software para empresas de limpieza: fichaje desde el móvil, cuadrantes y Excel para la Inspección de Trabajo. Hecho en Palencia y en uso con 49 empleadas." />
   <meta property="og:image" content="https://mblcorporacion.es/og-image.png" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="MBL Studio" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Software Empresas de Limpieza | MBL Studio" />
-  <meta name="twitter:description" content="Control de jornada GPS, cuadrantes y partes de trabajo. Presupuesto a medida." />
+  <meta name="twitter:title" content="Software para empresas de limpieza | MBL Studio, Palencia" />
+  <meta name="twitter:description" content="Software para empresas de limpieza: fichaje desde el móvil, cuadrantes y Excel para la Inspección de Trabajo. Hecho en Palencia y en uso con 49 empleadas." />
   <meta name="twitter:image" content="https://mblcorporacion.es/og-image.png" />
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -53,23 +53,33 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Cómo fichan los empleados si trabajan en distintos centros?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Desde su móvil, sin instalar nada. El sistema registra la geolocalización en el momento del fichaje, así puedes verificar que cada empleado está en el centro de trabajo correcto." }
+        "name": "¿Cómo fichan las empleadas si trabajan en distintos centros?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Desde su móvil, sin instalar nada. El sistema registra la geolocalización en el momento del fichaje, así puedes verificar que cada empleada está en el centro correcto." }
       },
       {
         "@type": "Question",
         "name": "¿Puedo gestionar los cuadrantes de turnos desde el panel?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Crea y modifica cuadrantes semanales para cada empleado y cada centro de trabajo. Los empleados ven su turno en tiempo real desde el móvil." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Crea y modifica cuadrantes semanales para cada empleada y cada centro de trabajo. Las empleadas ven su turno en tiempo real desde el móvil." }
       },
       {
         "@type": "Question",
-        "name": "¿Genera informes para la Inspección de Trabajo?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Sí. Exporta los registros de jornada en PDF o Excel, listos para presentar ante la Inspección de Trabajo. Cumple con el Real Decreto-ley 8/2019." }
+        "name": "¿Genera el informe para la Inspección de Trabajo?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sí. El informe de jornada en PDF y Excel se genera automáticamente, listo para presentar ante la Inspección de Trabajo. Cumple el Real Decreto-ley 8/2019." }
       },
       {
         "@type": "Question",
         "name": "¿Cuánto cuesta?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Depende de lo que necesites y del tamaño de tu equipo. Por eso empezamos con el diagnóstico: en menos de 24 horas te enviamos una propuesta con precio y plazo cerrados, sin compromiso." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Cambia según el número de empleadas, los centros y si solo quieres fichaje o también facturación. Nos lo cuentas en el diagnóstico y en menos de 24 horas tienes un precio cerrado." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Es obligatorio tener el GPS activado para fichar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Al fichar se intenta registrar la ubicación, pero se puede fichar aunque el GPS del móvil no esté activo." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Y si una empleada no se maneja bien con el móvil?",
+        "acceptedAnswer": { "@type": "Answer", "text": "La pantalla de fichar tiene un botón grande y los servicios del día, sin menús que aprender. A las empresas de la zona de Palencia les damos la formación en persona." }
       }
     ]
   }
@@ -233,6 +243,22 @@
       html { scroll-behavior: auto; }
     }
     @media (max-width: 380px) { header .brand-name { display: none; } }   /* small phones: room for the header button */
+    /* Screenshot frame (same as /casos/) */
+    .win { border-radius: 12px; overflow: hidden; background: #0d141c; border: 1px solid var(--line); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(43, 179, 163, .06); }
+    .win-bar { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+    .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+    .win-bar i:nth-child(2) { background: #febc2e; } .win-bar i:nth-child(3) { background: #28c840; }
+    .win-bar span { margin-left: 6px; font-size: 11px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .win img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #f4f6f7; }
+    .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .works h3 { font-size: 19px; font-weight: 600; margin: 18px 0 6px; }
+    .works p { font-size: 16px; color: var(--muted); line-height: 1.65; }
+    @media (max-width: 900px) { .works { grid-template-columns: 1fr; gap: 34px; } }
+    .text { max-width: 44em; } .text p { font-size: 17px; color: var(--muted); line-height: 1.7; } .text p + p { margin-top: 14px; }
+    .text strong { color: var(--ink); font-weight: 600; }
+    .text a, .works a, .more-link a, .faq-a a { color: var(--teal-2); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(95, 214, 198, .35); }
+    .text a:hover, .works a:hover, .more-link a:hover, .faq-a a:hover { border-color: var(--teal-2); }
+    .more-link { margin-top: 30px; font-size: 16px; color: var(--muted); line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -285,10 +311,10 @@
         Ya en uso en empresas de limpieza reales
       </div>
       <h1 class="hero-title">
-        Gestiona tu empresa de limpieza<br><em>desde el móvil.</em>
+        Software para empresas de limpieza,<br><em>desde el móvil.</em>
       </h1>
       <p class="hero-sub">
-        Control de jornada con GPS, cuadrantes de turnos, partes de trabajo y cumplimiento legal. Todo en un panel. Sin papel, sin llamadas, sin Excel.
+        Control de jornada con GPS, cuadrantes de turnos, partes de trabajo y cumplimiento legal en un solo panel. Hecho en Palencia, con una empresa de limpieza que lo usa cada día.
       </p>
       <div class="hero-actions">
         <a class="btn-primary" href="/diagnostico/">Cuéntanos qué necesitas →</a>
@@ -340,6 +366,33 @@
   </div>
 </section>
 
+<!-- CASO APISA -->
+<section>
+  <div class="container">
+    <div class="section-label">Un caso real</div>
+    <h2 class="section-title">Así lo usa APISA,<br><em>en Palencia.</em></h2>
+    <p class="section-sub">Tres pantallas que se miran todos los días en la oficina. Los datos son de prueba y los nombres van difuminados.</p>
+    <div class="works">
+      <div class="reveal">
+        <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>APISA App · datos de prueba</span></div><img src="/escaparate/apisa-panel-1440.webp" alt="Panel del día: empleadas de limpieza en jornada, en pausa, terminadas y sin fichar" width="1440" height="900" loading="lazy"></div>
+        <h3>Quién está trabajando ahora</h3>
+        <p>De un vistazo se ve quién ha empezado, quién está en pausa y quién falta por fichar.</p>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>APISA App · datos de prueba</span></div><img src="/escaparate/apisa-cuadrante-1440.webp" alt="Cuadrante semanal de una empresa de limpieza con turnos y vacaciones" width="1440" height="900" loading="lazy"></div>
+        <h3>El cuadrante de la semana</h3>
+        <p>Los turnos de cada empleada, con sus vacaciones. Ella ve los suyos en el móvil.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>APISA App · datos de prueba</span></div><img src="/escaparate/apisa-excel-1440.webp" alt="Pantalla para descargar el Excel de jornada para la Inspección de Trabajo" width="1440" height="900" loading="lazy"></div>
+        <h3>El Excel para la Inspección</h3>
+        <p>Se descarga con un botón, con el detalle de cada día y el historial de correcciones.</p>
+      </div>
+    </div>
+    <p class="more-link">APISA también lleva con nosotros la facturación, los cobros por domiciliación y la lectura de contadores de agua en comunidades de vecinos. <a href="/casos/apisa/">Ver el caso completo de APISA</a></p>
+  </div>
+</section>
+
 <!-- FUNCIONALIDADES -->
 <section class="funciones">
   <div class="container">
@@ -381,12 +434,24 @@
   </div>
 </section>
 
+<!-- MÁS ALLÁ -->
+<section>
+  <div class="container">
+    <div class="section-label">Más allá del fichaje</div>
+    <h2 class="section-title">Lo que suele venir <em>después.</em></h2>
+    <div class="text">
+      <p>El fichaje es por donde se empieza, porque es obligatorio. Pero en una empresa de limpieza hay más trabajo repetido: facturas iguales cada mes, recibos que girar al banco, partes que alguien pasa a limpio.</p>
+      <p>Como el programa es a medida, esas piezas se añaden cuando hacen falta: <strong>facturas que se repiten solas, remesas de domiciliación SEPA</strong> o una pantalla para una tarea que solo hacéis vosotros. Si te interesa la parte legal, lo explicamos en <a href="/control-jornada/">control de jornada</a>; si quieres ver qué más se puede hacer, en <a href="/software-a-medida-palencia/">software a medida en Palencia</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CÓMO FUNCIONA -->
 <section class="como">
   <div class="container">
     <div class="section-label">Proceso</div>
-    <h2 class="section-title">Propuesta en 24 horas, <em>plazo cerrado.</em></h2>
-    <p class="section-sub">Sin formación técnica ni instalaciones: nosotros lo configuramos todo. Empezamos a trabajar en menos de 48 horas desde que aceptas la propuesta.</p>
+    <h2 class="section-title">Empezar sin parar <em>el servicio.</em></h2>
+    <p class="section-sub">El cambio se hace sin tocar los turnos: cuando todo está cargado, las empleadas empiezan a fichar desde su móvil.</p>
     <div class="steps-grid">
       <div class="step-card reveal">
         <div class="step-connector"></div>
@@ -403,7 +468,7 @@
       <div class="step-card reveal reveal-delay-2">
         <div class="step-num">3</div>
         <h3>Operativo y con soporte</h3>
-        <p>Las empleadas fichan desde el primer día. Cualquier duda, por WhatsApp directo. Sin tickets ni esperas.</p>
+        <p>Desde ese día ves los fichajes en el panel. Si una empleada o un encargado tiene una duda, nos escribe por WhatsApp.</p>
       </div>
     </div>
   </div>
@@ -441,7 +506,21 @@
           <h3>¿Cuánto cuesta?</h3>
           <span class="faq-chevron">▼</span>
         </div>
-        <div class="faq-a">Depende de lo que necesites y del tamaño de tu equipo. Por eso empezamos con el diagnóstico: en menos de 24 horas te enviamos una propuesta con precio y plazo cerrados, sin compromiso.</div>
+        <div class="faq-a">Cambia según el número de empleadas, los centros y si solo quieres fichaje o también facturación. Nos lo cuentas en el diagnóstico y en menos de 24 horas tienes un precio cerrado.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h3>¿Es obligatorio tener el GPS activado para fichar?</h3>
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-a">No. Al fichar se intenta registrar la ubicación, pero se puede fichar aunque el GPS del móvil no esté activo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h3>¿Y si una empleada no se maneja bien con el móvil?</h3>
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-a">La pantalla de fichar tiene un botón grande y los servicios del día, sin menús que aprender. A las empresas de la zona de Palencia les damos la formación en persona.</div>
       </div>
     </div>
   </div>
@@ -451,8 +530,8 @@
 <div class="cta-final">
   <div class="container">
     <div class="cta-card glass">
-      <h2 class="reveal">¿Tienes algo en mente? <em>Cuéntanoslo.</em></h2>
-      <p class="reveal reveal-delay-1">Dinos qué te quita tiempo o qué te gustaría tener, y en menos de 24 horas te respondemos con una idea y un precio cerrado. Sin compromiso.</p>
+      <h2 class="reveal">¿Cuántos centros <em>llevas ahora?</em></h2>
+      <p class="reveal reveal-delay-1">Dinos cuántas empleadas sois y cómo apuntáis hoy las horas. Con eso te preparamos una propuesta con precio cerrado.</p>
       <div class="cta-row reveal reveal-delay-2">
         <a class="btn-white" href="/diagnostico/">Cuéntanos qué necesitas →</a>
         <a class="btn-ghost" href="https://wa.me/34746070859" target="_blank" rel="noopener" data-wa>WhatsApp</a>
@@ -474,6 +553,8 @@
         <a href="/software-a-medida-palencia/">Software a medida en Palencia</a>
         <a href="/control-jornada/">Control de jornada</a>
         <a href="/empresas-limpieza/">Software para limpieza</a>
+        <a href="/empresas-transporte/">Webs para transporte</a>
+        <a href="/restaurantes/">Webs para restaurantes</a>
         <a href="/agenda-inteligente/">Agenda inteligente</a>
         <a href="/pagina-web/">Páginas web</a>
       </div>

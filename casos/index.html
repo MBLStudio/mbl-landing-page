@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Casos reales: software y webs para empresas de Palencia | MBL Studio</title>
-  <meta name="description" content="Trabajos reales de MBL Studio en Palencia: control de jornada y facturación para APISA (49 empleadas), web y redes de Los Candiles de Toño y web de Dysa Seguros." />
+  <title>Casos reales de software y webs en Palencia | MBL Studio</title>
+  <meta name="description" content="Trabajos de MBL Studio en Palencia: fichaje y facturación para APISA, y las webs de Los Candiles de Toño, Dysa Seguros e Intrans. Qué necesitaban y qué hicimos." />
   <link rel="canonical" href="https://mblcorporacion.es/casos/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mblcorporacion.es/casos/" />
-  <meta property="og:title" content="Casos reales: software y webs para empresas de Palencia | MBL Studio" />
-  <meta property="og:description" content="Trabajos reales de MBL Studio en Palencia: control de jornada y facturación para APISA (49 empleadas), web y redes de Los Candiles de Toño y web de Dysa Seguros." />
+  <meta property="og:title" content="Casos reales de software y webs en Palencia | MBL Studio" />
+  <meta property="og:description" content="Trabajos de MBL Studio en Palencia: fichaje y facturación para APISA, y las webs de Los Candiles de Toño, Dysa Seguros e Intrans. Qué necesitaban y qué hicimos." />
   <meta property="og:image" content="https://mblcorporacion.es/og-image.png" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="MBL Studio" />
@@ -101,6 +101,7 @@
     .case li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--teal-2); background: rgba(43, 179, 163, .14); border: 1px solid rgba(43, 179, 163, .35); }
     .case a:not(.btn) { color: var(--teal-2); text-decoration: none; border-bottom: 1px solid rgba(95, 214, 198, .35); }
     .case a:not(.btn):hover { border-color: var(--teal-2); }
+    .case p + p, .case ul + p { margin-top: 14px; } .case .case-link { margin-top: 22px; font-weight: 600; }
     .shots { display: grid; gap: 22px; }
     figure { margin: 0; }
     .win { border-radius: 12px; overflow: hidden; background: #0d141c; border: 1px solid var(--line); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(43, 179, 163, .06); transition: transform .3s; }
@@ -156,7 +157,7 @@
       .hero { padding-top: 110px; }
       .stats { grid-template-columns: 1fr; gap: 12px; }
       .stat { display: flex; align-items: center; gap: 18px; padding: 18px 20px; }
-      .stat-num { font-size: 36px; min-width: 3.2ch; }
+      .stat-num { font-size: 36px; min-width: 3.2ch; flex-shrink: 0; }
       .stat-label { margin-top: 0; }
       .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; }
     }
@@ -203,45 +204,32 @@
       <div class="container">
         <p class="crumbs"><a href="/">MBL Studio</a><span>›</span>Casos reales</p>
         <p class="section-label">Casos reales</p>
-        <h1>Casos <em>reales.</em></h1>
-        <p class="lead">Empresas de Palencia que ya trabajan con lo que hemos hecho en MBL Studio: qué necesitaban, qué hicimos y cómo les funciona hoy.</p>
+        <h1>Casos reales de empresas <em>de Palencia.</em></h1>
+        <p class="lead">Una empresa de limpieza, un restaurante, una correduría de seguros y una empresa de transporte. Esto es lo que necesitaban y lo que hicimos en MBL Studio.</p>
         <div class="stats">
           <div class="stat glass reveal"><div class="stat-num" data-count="49">49</div><div class="stat-label">empleadas de APISA fichan cada día desde el móvil</div></div>
           <div class="stat glass reveal d1"><div class="stat-num" data-count="7500" data-sep>7.500</div><div class="stat-label">facturas traídas del programa anterior, sin perder ninguna</div></div>
-          <div class="stat glass reveal d2"><div class="stat-num" data-count="3">3</div><div class="stat-label">negocios de Palencia que ya trabajan con lo que hemos hecho</div></div>
+          <div class="stat glass reveal d2"><div class="stat-num" data-count="4">4</div><div class="stat-label">negocios de la provincia de Palencia que ya trabajan con lo que hemos hecho</div></div>
         </div>
-        <div class="jump"><a href="#apisa">APISA Asistencia</a><a href="#los-candiles">Los Candiles de Toño</a><a href="#dysa">Dysa Seguros</a></div>
+        <div class="jump"><a href="#apisa">APISA Asistencia</a><a href="#los-candiles">Los Candiles de Toño</a><a href="#dysa">Dysa Seguros</a><a href="#intrans">Intrans</a></div>
       </div>
     </section>
 
     <div class="container">
       <article class="case glass reveal" id="apisa">
         <span class="case-tag">Software a medida · Limpieza</span>
-        <h2>APISA Asistencia: control de jornada, facturación y lectura de contadores</h2>
+        <h2>APISA Asistencia: fichaje, facturación y contadores</h2>
         <div class="case-grid">
           <div>
-            <p><strong>Empresa de limpieza y servicios de Palencia, con 49 empleadas</strong> repartidas por muchos centros de trabajo.</p>
-            <h3>Qué necesitaban</h3>
-            <p>Registrar la jornada de toda la plantilla como pide la ley, sin papeles ni aparatos de fichaje en cada centro. Y tener la facturación, los cobros por domiciliación y el resto del trabajo diario en herramientas hechas para su forma de trabajar, no en programas genéricos.</p>
+            <p><strong>Empresa de limpieza y servicios de Palencia, con 49 empleadas</strong> repartidas por muchos centros. Necesitaba registrar la jornada sin papeles ni aparatos, y herramientas propias para el trabajo diario.</p>
             <h3>Qué hicimos</h3>
-            <ul>
-              <li><strong>Aplicación de fichaje.</strong> Cada empleada ficha desde su móvil con la ubicación, ve su cuadrante semanal y guarda sus documentos (contratos, nóminas y justificantes). La empresa saca el Excel mensual para la Inspección de Trabajo sin hacer nada a mano. <a href="/control-jornada/">Ver control de jornada</a>.</li>
-              <li><strong>Facturación y cobros.</strong> Facturas de venta y de compra, IVA, recurrentes y remesas de domiciliación SEPA. Trajimos de su programa anterior 7.500 facturas y el historial de remesas para que no se perdiera nada.</li>
-              <li><strong>Lectura de contadores de agua para comunidades de vecinos.</strong> El operario apunta la lectura desde el móvil, el vecino firma en la pantalla y recibe su recibo por WhatsApp. El administrador recibe el informe en PDF y en Excel.</li>
-            </ul>
-            <div class="result">
-              <h3>Cómo les funciona hoy</h3>
-              <p>Todo el control horario va sin papel y sin aparatos que comprar, y las aplicaciones van creciendo con lo que la empresa pide cada mes: hablan directamente con quien las programa.</p>
-            </div>
+            <ul><li><strong>Aplicación de fichaje</strong> con cuadrantes y el Excel para la Inspección de Trabajo. <a href="/control-jornada/">Ver control de jornada</a>.</li><li><strong>Facturación y cobros</strong> por domiciliación, con 7.500 facturas traídas del programa anterior.</li><li><strong>Lectura de contadores de agua</strong> para comunidades de vecinos.</li></ul>
+            <p class="case-link"><a href="/casos/apisa/">Ver el caso de APISA Asistencia →</a></p>
           </div>
           <div class="shots">
             <figure>
               <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>APISA App · datos de prueba</span></div><img src="/casos/img/apisa-fichaje-panel.webp" alt="Panel de control de la aplicación de fichaje de APISA: empleadas en jornada, en pausa y sin fichar" width="1200" height="750" loading="lazy"></div>
               <figcaption>Panel del día de la app de fichaje: quién está en jornada, en pausa o sin fichar (datos de prueba, nombres difuminados).</figcaption>
-            </figure>
-            <figure>
-              <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Facturación · datos de ejemplo</span></div><img src="/casos/img/apisa-facturacion.webp" alt="Panel de facturación hecho por MBL Studio con ingresos, gastos y beneficio del mes" width="1200" height="750" loading="lazy"></div>
-              <figcaption>Panel de facturación: ingresos, gastos y beneficio de cada mes (con datos de ejemplo).</figcaption>
             </figure>
           </div>
         </div>
@@ -252,13 +240,10 @@
         <h2>Los Candiles de Toño: web y redes sociales de un restaurante</h2>
         <div class="case-grid">
           <div>
-            <p><strong>Restaurante de Palencia especialista en cocina sin gluten.</strong></p>
+            <p><strong>Restaurante de Palencia especialista en cocina sin gluten.</strong> Empezamos por la web y después nos pidió que lleváramos también sus redes.</p>
             <h3>Qué hicimos</h3>
-            <ul>
-              <li><strong>Web nueva</strong> en <a href="https://loscandiles.es/" target="_blank" rel="noopener">loscandiles.es</a>, con la carta, los menús de grupo, la galería de fotos y un botón para reservar.</li>
-              <li><strong>Fotos y vídeos optimizados</strong> para que la web cargue rápido en el móvil, que es desde donde la mira casi todo el mundo.</li>
-              <li><strong>Redes sociales</strong>: preparamos y publicamos sus publicaciones e historias cada semana, con fotos reales del restaurante. <a href="/pagina-web/">Ver páginas web</a>.</li>
-            </ul>
+            <ul><li><strong>La carta, en la web</strong>, para hojearla como la de la mesa, con los menús de grupo, el picoteo y la bodega aparte.</li><li><strong>Un botón para reservar</strong> que llama al restaurante.</li><li><strong>Redes sociales</strong>: publicaciones e historias cada semana, con fotos reales.</li></ul>
+            <p class="case-link"><a href="/restaurantes/">Cómo hicimos la web de Los Candiles →</a></p>
           </div>
           <div class="shots">
             <figure>
@@ -271,20 +256,37 @@
 
       <article class="case glass reveal" id="dysa">
         <span class="case-tag">Web a medida · Seguros</span>
-        <h2>Dysa Seguros: web de una agencia de seguros</h2>
+        <h2>Dysa Seguros: web de una correduría</h2>
         <div class="case-grid">
           <div>
-            <p><strong>Agencia de seguros de Palencia</strong> para particulares, autónomos y pymes.</p>
+            <p><strong>Correduría de seguros familiar, en Palencia desde 1995.</strong> Trabaja para particulares, autónomos y pymes.</p>
             <h3>Qué hicimos</h3>
-            <ul>
-              <li><strong>Web a medida</strong> en <a href="https://dysapalencia.es/" target="_blank" rel="noopener">dysapalencia.es</a>, con cada seguro explicado (coche, hogar, moto, salud, vida, decesos, autónomos y pymes) y contacto directo por teléfono y email.</li>
-              <li><strong>Aviso legal, privacidad y cookies</strong> listos desde el primer día, y la web preparada para aparecer en Google.</li>
-            </ul>
+            <ul><li><strong>Una ficha para cada seguro</strong>, con sus coberturas, y un filtro para ver solo los que interesan.</li><li><strong>Contacto sin rodeos</strong>: teléfono, email o una consulta por WhatsApp.</li><li><strong>Textos legales y Google</strong>, preparados desde el primer día.</li></ul>
+            <p class="case-link"><a href="/pagina-web/#dysa">Cómo hicimos la web de Dysa →</a></p>
           </div>
           <div class="shots">
             <figure>
-              <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>dysapalencia.es</span></div><img src="/casos/img/dysa.webp" alt="Portada de la web de Dysa Seguros, agencia de seguros de Palencia, hecha por MBL Studio" width="1200" height="676" loading="lazy"></div>
+              <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>dysapalencia.es</span></div><img src="/casos/img/dysa.webp" alt="Portada de la web de Dysa Seguros, correduría de Palencia, hecha por MBL Studio" width="1200" height="676" loading="lazy"></div>
               <figcaption>Portada de dysapalencia.es.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="case glass reveal" id="intrans">
+        <span class="case-tag">Web a medida · Transporte</span>
+        <h2>Intrans: web de transporte a granel</h2>
+        <div class="case-grid">
+          <div>
+            <p><strong>Empresa familiar de transporte a granel de Paredes de Nava (Palencia).</strong> Dos empresas de la misma casa, con basculante, tauliner y cisterna.</p>
+            <h3>Qué hicimos</h3>
+            <ul><li><strong>Una portada con su camión</strong>, que se separa en piezas y se vuelve a montar mientras bajas.</li><li><strong>Los servicios por campañas</strong>: cereal, maíz, remolacha y azúcar.</li><li><strong>Un apartado para conductores</strong>, donde enviar el currículum.</li></ul>
+            <p class="case-link"><a href="/empresas-transporte/">Cómo hicimos la web de Intrans →</a></p>
+          </div>
+          <div class="shots">
+            <figure>
+              <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>intrans.es</span></div><img src="/casos/img/intrans.webp" alt="Portada de la web de Intrans, transporte a granel de Palencia, hecha por MBL Studio" width="1200" height="750" loading="lazy"></div>
+              <figcaption>Portada de intrans.es.</figcaption>
             </figure>
           </div>
         </div>
@@ -304,8 +306,8 @@
 
       <section class="cta glass reveal">
         <p class="section-label">Tu empresa</p>
-        <h2>¿Tienes algo en mente? <em>Cuéntanoslo.</em></h2>
-        <p>Dinos qué te quita tiempo o qué te gustaría tener, y en menos de 24 horas te respondemos con una idea y un precio cerrado. Sin compromiso.</p>
+        <h2>¿El siguiente caso <em>es el tuyo?</em></h2>
+        <p>Si alguno se parece a lo que necesitas, dinos cuál. Nos sirve para empezar a hablar sin rodeos.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://landing.mblcorporacion.es/diagnostico/?utm_source=web&utm_medium=organico&utm_campaign=casos">Cuéntanos qué necesitas →</a>
           <a class="btn btn-wa" href="https://wa.me/34746070859" target="_blank" rel="noopener" data-wa>WhatsApp</a>
@@ -327,6 +329,8 @@
           <a href="/software-a-medida-palencia/">Software a medida en Palencia</a>
           <a href="/control-jornada/">Control de jornada</a>
           <a href="/empresas-limpieza/">Software para limpieza</a>
+          <a href="/empresas-transporte/">Webs para transporte</a>
+          <a href="/restaurantes/">Webs para restaurantes</a>
           <a href="/agenda-inteligente/">Agenda inteligente</a>
           <a href="/pagina-web/">Páginas web</a>
         </div>

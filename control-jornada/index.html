@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Control de Jornada Laboral para Empresas | MBL Studio</title>
-  <meta name="description" content="Software de control de jornada laboral para pymes españolas, desde Palencia. Cumple el Real Decreto-ley 8/2019 y registra horas sin papel. Propuesta en 24 horas y presupuesto a medida." />
+  <meta name="description" content="Control de jornada laboral para pymes, hecho en Palencia: tus empleados fichan desde el móvil y descargas el Excel para la Inspección. Cumple el RDL 8/2019." />
   <link rel="canonical" href="https://mblcorporacion.es/control-jornada/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -16,14 +16,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mblcorporacion.es/control-jornada/" />
   <meta property="og:title" content="Control de Jornada Laboral para Empresas | MBL Studio" />
-  <meta property="og:description" content="Cumple el Real Decreto-ley 8/2019 sin papel ni apps. Registro de horas e informes automáticos. Presupuesto a medida." />
+  <meta property="og:description" content="Control de jornada laboral para pymes, hecho en Palencia: tus empleados fichan desde el móvil y descargas el Excel para la Inspección. Cumple el RDL 8/2019." />
   <meta property="og:image" content="https://mblcorporacion.es/og-image.png" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="MBL Studio" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Control de Jornada Laboral | MBL Studio" />
-  <meta name="twitter:description" content="Registro de horas para pymes. Sin papel, sin apps. Presupuesto a medida." />
+  <meta name="twitter:description" content="Control de jornada laboral para pymes, hecho en Palencia: tus empleados fichan desde el móvil y descargas el Excel para la Inspección. Cumple el RDL 8/2019." />
   <meta name="twitter:image" content="https://mblcorporacion.es/og-image.png" />
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -70,6 +70,16 @@
         "@type": "Question",
         "name": "¿Cuánto cuesta?",
         "acceptedAnswer": { "@type": "Answer", "text": "Depende de lo que necesites y del tamaño de tu equipo. Por eso empezamos con el diagnóstico: en menos de 24 horas te enviamos una propuesta con precio y plazo cerrados, sin compromiso." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué pasa si alguien se olvida de fichar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pide la corrección desde su móvil y la empresa la aprueba. El cambio queda anotado, con quién lo hizo, cuándo y qué ponía antes." }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Dais formación en persona?",
+        "acceptedAnswer": { "@type": "Answer", "text": "En la zona de Palencia, sí. En el resto de España lo explicamos por videollamada, y las dudas del día a día se resuelven por WhatsApp." }
       }
     ]
   }
@@ -272,6 +282,14 @@
       html { scroll-behavior: auto; }
     }
     @media (max-width: 380px) { header .brand-name { display: none; } }   /* small phones: room for the header button */
+    .text { max-width: 44em; } .text p { font-size: 17px; color: var(--muted); line-height: 1.7; } .text p + p { margin-top: 14px; }
+    .text strong { color: var(--ink); font-weight: 600; }
+    .text a, .works a, .more-link a, .faq-a a { color: var(--teal-2); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(95, 214, 198, .35); }
+    .text a:hover, .works a:hover, .more-link a:hover, .faq-a a:hover { border-color: var(--teal-2); }
+    .more-link { margin-top: 30px; font-size: 16px; color: var(--muted); line-height: 1.7; }
+    .split { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(26px, 4vw, 48px); align-items: center; }
+    .split .win img { display: block; width: 100%; height: auto; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -326,7 +344,7 @@
         Obligatorio desde 2019 — Real Decreto-ley 8/2019
       </div>
       <h1 class="hero-title">
-        Control de jornada<br><em>sin papel, sin lío.</em>
+        Control de jornada laboral<br><em>sin papel, sin lío.</em>
       </h1>
       <p class="hero-sub">
         Tu empresa cumple la ley del registro horario desde el primer día. Los empleados fichan desde el móvil, tú ves los informes en tiempo real.
@@ -387,7 +405,7 @@
       <p><strong>La empresa</strong> ve en tiempo real quién está en jornada, quién está en pausa y quién no ha fichado, con las horas acumuladas del día.</p>
       <p><strong>Cada empleada</strong> ficha con un botón desde su móvil, ve sus servicios del día y firma su jornada al final de cada mes.</p>
     </div>
-    <p class="demo-more"><a href="/casos/#apisa">Ver el caso completo de APISA →</a></p>
+    <p class="demo-more"><a href="/casos/apisa/">Ver el caso completo de APISA →</a></p>
   </div>
 </section>
 
@@ -428,6 +446,22 @@
         <h3>Gestión de equipos</h3>
         <p>Organiza empleados por departamentos, turnos o centros de trabajo. Alta de nuevos empleados en menos de un minuto.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXCEL -->
+<section>
+  <div class="container">
+    <div class="section-label">El informe</div>
+    <h2 class="section-title">El Excel para la Inspección,<br><em>por dentro.</em></h2>
+    <div class="split" style="margin-top:28px">
+      <div class="text">
+        <p>Es la parte que más preocupa, así que en la app de APISA se descarga con un botón. Eliges las fechas y sale un archivo con cuatro hojas:</p>
+        <p><strong>Resumen general</strong>, con los totales de cada persona. <strong>Detalle diario</strong>, con la entrada, la salida y la diferencia de cada día. <strong>Registro oficial</strong>, con todos los fichajes. E <strong>historial de modificaciones</strong>, con quién corrigió qué, cuándo y qué valor había antes.</p>
+        <p>Si un inspector quiere verlo en el momento, se crea un enlace temporal de solo lectura, que caduca solo.</p>
+      </div>
+      <div class="win reveal"><div class="win-bar"><i></i><i></i><i></i></div><img src="/escaparate/apisa-excel-1440.webp" alt="Pantalla de la app de fichaje para descargar el Excel de la Inspección de Trabajo o crear un enlace temporal" width="1440" height="900" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -488,6 +522,7 @@
         <div class="sector-desc">Guardias y jornadas largas</div>
       </div>
     </div>
+    <p class="more-link">¿Tienes una empresa de limpieza? Mira el <a href="/empresas-limpieza/">software para empresas de limpieza</a>. ¿Necesitas algo más que fichar? Hacemos <a href="/software-a-medida-palencia/">software a medida en Palencia</a>.</p>
   </div>
 </section>
 
@@ -546,6 +581,20 @@
         </div>
         <div class="faq-a">Depende de lo que necesites y del tamaño de tu equipo. Por eso empezamos con el diagnóstico: en menos de 24 horas te enviamos una propuesta con precio y plazo cerrados, sin compromiso.</div>
       </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h3>¿Qué pasa si alguien se olvida de fichar?</h3>
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-a">Pide la corrección desde su móvil y la empresa la aprueba. El cambio queda anotado, con quién lo hizo, cuándo y qué ponía antes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <h3>¿Dais formación en persona?</h3>
+          <span class="faq-chevron">▼</span>
+        </div>
+        <div class="faq-a">En la zona de Palencia, sí. En el resto de España lo explicamos por videollamada, y las dudas del día a día se resuelven por WhatsApp.</div>
+      </div>
     </div>
   </div>
 </section>
@@ -577,6 +626,8 @@
         <a href="/software-a-medida-palencia/">Software a medida en Palencia</a>
         <a href="/control-jornada/">Control de jornada</a>
         <a href="/empresas-limpieza/">Software para limpieza</a>
+        <a href="/empresas-transporte/">Webs para transporte</a>
+        <a href="/restaurantes/">Webs para restaurantes</a>
         <a href="/agenda-inteligente/">Agenda inteligente</a>
         <a href="/pagina-web/">Páginas web</a>
       </div>

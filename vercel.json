@@ -13,21 +13,39 @@
       "permanent": true
     },
     {
-      "source": "/:page(software-a-medida-palencia|casos|quienes-somos|control-jornada|agenda-inteligente|empresas-limpieza|pagina-web|contacto|aviso-legal|privacidad|cookies)",
+      "source": "/:page(software-a-medida-palencia|casos|quienes-somos|control-jornada|agenda-inteligente|empresas-limpieza|empresas-transporte|restaurantes|pagina-web|contacto|aviso-legal|privacidad|cookies)",
       "has": [{ "type": "host", "value": "landing.mblcorporacion.es" }],
       "destination": "https://mblcorporacion.es/:page/",
       "permanent": true
     },
     {
-      "source": "/:page(software-a-medida-palencia|casos|quienes-somos|control-jornada|agenda-inteligente|empresas-limpieza|pagina-web|contacto|aviso-legal|privacidad|cookies)/",
+      "source": "/:page(software-a-medida-palencia|casos|quienes-somos|control-jornada|agenda-inteligente|empresas-limpieza|empresas-transporte|restaurantes|pagina-web|contacto|aviso-legal|privacidad|cookies)/",
       "has": [{ "type": "host", "value": "landing.mblcorporacion.es" }],
       "destination": "https://mblcorporacion.es/:page/",
       "permanent": true
     },
     {
-      "source": "/:page(software-a-medida-palencia|casos|quienes-somos|control-jornada|agenda-inteligente|empresas-limpieza|pagina-web|contacto|aviso-legal|privacidad|cookies)",
+      "source": "/:page(software-a-medida-palencia|casos|quienes-somos|control-jornada|agenda-inteligente|empresas-limpieza|empresas-transporte|restaurantes|pagina-web|contacto|aviso-legal|privacidad|cookies)",
       "has": [{ "type": "host", "value": "mblcorporacion.es" }],
       "destination": "/:page/",
+      "permanent": true
+    },
+    {
+      "source": "/casos/:caso(apisa)",
+      "has": [{ "type": "host", "value": "landing.mblcorporacion.es" }],
+      "destination": "https://mblcorporacion.es/casos/:caso/",
+      "permanent": true
+    },
+    {
+      "source": "/casos/:caso(apisa)/",
+      "has": [{ "type": "host", "value": "landing.mblcorporacion.es" }],
+      "destination": "https://mblcorporacion.es/casos/:caso/",
+      "permanent": true
+    },
+    {
+      "source": "/casos/:caso(apisa)",
+      "has": [{ "type": "host", "value": "mblcorporacion.es" }],
+      "destination": "/casos/:caso/",
       "permanent": true
     }
   ],
