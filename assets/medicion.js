@@ -150,6 +150,14 @@
   function onLink(e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
+    // Link to the page we are already on (logo on the home page): marking it would only change the
+    // fragment and nothing would happen, so go to the top and keep the origin
+    var plainClick = e.type === 'click' && !e.ctrlKey && !e.metaKey && !e.shiftKey && a.target !== '_blank';
+    if (plainClick && a.href.split('#')[0] === location.origin + location.pathname && a.href.indexOf('#') === -1) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     mark(a);
     if (e.type !== 'click') return;
     var href = a.getAttribute('href');
