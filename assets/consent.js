@@ -13,7 +13,7 @@
  *
  * How to reuse it on another website (Intrans, Los Candiles, Dysa...)
  *   1. Copy this file to the site (for example /assets/consent.js).
- *   2. Edit only the CONFIG block below: GA id, policy URL, colours and texts.
+ *   2. Edit only the CONFIG block below: GA id, hosts, policy URL, colours and texts.
  *      Change `storageKey` if two sites could share a domain. Bump `version` when the
  *      cookies in use change, so every visitor is asked again.
  *   3. Remove the site's hard-coded gtag.js <script> tags and add, in every page:
@@ -27,6 +27,8 @@
 
   var CONFIG = {
     gaId: 'G-HW3J0Y50KV',
+    // Analytics loads only on these hosts, so our own visits on localhost or previews are not counted
+    hosts: ['mblcorporacion.es', 'www.mblcorporacion.es'],
     storageKey: 'mbl-consent',
     version: 1,
     maxAgeDays: 365, // 12 months
@@ -81,7 +83,7 @@
 
   // justAccepted: the visitor has accepted on this page (not on an earlier one)
   function loadAnalytics(justAccepted) {
-    if (!CONFIG.gaId) return;
+    if (!CONFIG.gaId || CONFIG.hosts.indexOf(location.hostname) === -1) return;
     window['ga-disable-' + CONFIG.gaId] = false;
     if (gaLoaded) return;
     gaLoaded = true;
