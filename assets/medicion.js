@@ -119,6 +119,10 @@
         (origin.entry ? ' · entró por ' + origin.entry : '') +
         ' · envió desde ' + location.hostname + location.pathname;
     },
+    // Same data in fields, for the CRM
+    datos: function () {
+      return { fuente: origin.source, medio: origin.medium, campana: origin.campaign, entrada: origin.entry };
+    },
     nombre: function () { return NAMES[origin.source] || ''; },
     // For consent.js: if analytics is accepted on a later page, GA would see our own site as the
     // referrer and count the visit as direct. On the entry page GA already sees the real origin.
