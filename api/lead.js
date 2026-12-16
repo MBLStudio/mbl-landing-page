@@ -26,9 +26,13 @@ const CANALES = {
 };
 const REDES = ['instagram', 'facebook', 'linkedin', 'tiktok', 'youtube'];
 
+// Cobros crea la campaña si no existe (100 como mucho) y esto llega del navegador: solo canales
+// conocidos y nombres de pieza con forma de nombre. El dato tal cual va en `seguimiento`.
 function campanaCrm(visita) {
-  const canal = CANALES[visita.fuente] || visita.fuente || 'Directo';
-  return (visita.campana ? `${canal} · ${visita.campana}` : canal).slice(0, 120);
+  if (!visita.fuente) return 'Directo';
+  if (!Object.hasOwn(CANALES, visita.fuente)) return 'Otras webs';
+  const canal = CANALES[visita.fuente];
+  return /^[a-z0-9][a-z0-9_-]{1,39}$/i.test(visita.campana) ? `${canal} · ${visita.campana.toLowerCase()}` : canal;
 }
 
 // Contrato: docs/crm/ENTRADA-API.md en el repositorio de Cobros.
@@ -66,7 +70,7 @@ async function enviarCrm(lead) {
   };
 
   let motivo = '';
-  const limite = Date.now() + 8000; // la persona está esperando la respuesta del formulario
+  const limite = Date.now() + 5000; // la persona está esperando la respuesta del formulario
   for (let intento = 0; intento < 3 && Date.now() < limite; intento++) {
     let r, cuerpo;
     try {
@@ -74,7 +78,7 @@ async function enviarCrm(lead) {
         method: 'POST',
         headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(envio),
-        signal: AbortSignal.timeout(Math.max(500, Math.min(4000, limite - Date.now()))),
+        signal: AbortSignal.timeout(Math.max(500, Math.min(3000, limite - Date.now()))),
       });
       cuerpo = await r.json().catch(() => ({}));
     } catch (e) {
@@ -137,6 +141,7 @@ async function enviarTelegram(lead) {
       parse_mode: 'HTML',
       disable_web_page_preview: true,
     }),
+    signal: AbortSignal.timeout(4000),
   });
 
   if (!r.ok) return { ok: false, motivo: `Telegram respondió ${r.status}` };
@@ -187,6 +192,7 @@ async function enviarEmail(lead) {
         `<table style="width:100%;border-collapse:collapse;font-size:14px">${filas}</table>` +
         `</div>`,
     }),
+    signal: AbortSignal.timeout(4000),
   });
 
   if (!r.ok) return { ok: false, motivo: `Resend respondió ${r.status}` };
