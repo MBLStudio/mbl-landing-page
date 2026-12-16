@@ -5,7 +5,7 @@
 //   TELEGRAM_BOT_TOKEN  (obligatoria — canal principal)
 //   TELEGRAM_CHAT_ID    (obligatoria — canal principal)
 //   RESEND_API_KEY      (opcional — solo si el dominio está verificado en Resend)
-//   OWNER_EMAIL         (opcional — destino del email, por defecto desarrollo@mblcorporacion.es)
+//   OWNER_EMAIL         (opcional — uno o varios destinos separados por comas, por defecto desarrollo@mblcorporacion.es)
 
 const esc = (s) =>
   String(s || '')
@@ -54,7 +54,7 @@ async function enviarEmail(lead) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { ok: false, motivo: 'sin RESEND_API_KEY' };
 
-  const destino = process.env.OWNER_EMAIL || 'desarrollo@mblcorporacion.es';
+  const destinos = (process.env.OWNER_EMAIL || 'desarrollo@mblcorporacion.es').split(',').map((d) => d.trim()).filter(Boolean);
   const filas = [
     ['Nombre', lead.nombre],
     ['Empresa', lead.empresa],
@@ -83,7 +83,7 @@ async function enviarEmail(lead) {
     },
     body: JSON.stringify({
       from: 'MBL Studio <noreply@mblcorporacion.es>',
-      to: [destino],
+      to: destinos,
       reply_to: lead.email || undefined,
       subject: `[Lead] ${lead.empresa || lead.nombre} — ${lead.telefono}`,
       html:
