@@ -700,7 +700,8 @@
         q1: answers.q1, q2: answers.q2, q3: answers.q3,
         sector: selectedSector,
         website: form.querySelector('[name=website]').value, // honeypot antispam
-        origen: window.mblMedicion ? mblMedicion.texto() : window.location.host + window.location.pathname + window.location.search
+        origen: window.mblMedicion ? mblMedicion.texto() : window.location.host + window.location.pathname + window.location.search,
+        visita: window.mblMedicion ? mblMedicion.datos() : undefined
       };
 
       const btn = form.querySelector('.form-submit');

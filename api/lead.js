@@ -1,11 +1,15 @@
 // Recibe los leads del diagnóstico de la landing.
-// Sin dependencias npm: Telegram y Resend se llaman con fetch directo.
+// Sin dependencias npm: Telegram, Resend y el CRM de Cobros se llaman con fetch directo.
 //
 // Variables de entorno en Vercel:
 //   TELEGRAM_BOT_TOKEN  (obligatoria — canal principal)
 //   TELEGRAM_CHAT_ID    (obligatoria — canal principal)
 //   RESEND_API_KEY      (opcional — solo si el dominio está verificado en Resend)
 //   OWNER_EMAIL         (opcional — uno o varios destinos separados por comas, por defecto desarrollo@mblcorporacion.es)
+//   COBROS_CRM_CLAVE    (opcional — clave de entrada del CRM; sin ella el lead solo se avisa)
+//   COBROS_CRM_URL      (opcional — otra dirección del CRM, para pruebas)
+
+const { randomUUID } = require('node:crypto');
 
 const esc = (s) =>
   String(s || '')
@@ -14,6 +18,98 @@ const esc = (s) =>
     .replace(/>/g, '&gt;');
 
 const clean = (s, max = 500) => String(s == null ? '' : s).trim().slice(0, max);
+
+// «Instagram · reel-carta»: con esto Tracción dice qué canal y qué pieza trae clientes.
+const CANALES = {
+  instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok', youtube: 'YouTube',
+  google: 'Google', bing: 'Bing', whatsapp: 'WhatsApp', chatgpt: 'ChatGPT', directo: 'Directo', 'sin-dato': 'Directo',
+};
+const REDES = ['instagram', 'facebook', 'linkedin', 'tiktok', 'youtube'];
+
+// Cobros crea la campaña si no existe (100 como mucho) y esto llega del navegador: solo canales
+// conocidos y nombres de pieza con forma de nombre. El dato tal cual va en `seguimiento`.
+function campanaCrm(visita) {
+  if (!visita.fuente) return 'Directo';
+  if (!Object.hasOwn(CANALES, visita.fuente)) return 'Otras webs';
+  const canal = CANALES[visita.fuente];
+  return /^[a-z0-9][a-z0-9_-]{1,39}$/i.test(visita.campana) ? `${canal} · ${visita.campana.toLowerCase()}` : canal;
+}
+
+// Contrato: docs/crm/ENTRADA-API.md en el repositorio de Cobros.
+async function enviarCrm(lead) {
+  const clave = process.env.COBROS_CRM_CLAVE;
+  if (!clave) return null;
+  const { visita } = lead;
+  const seguimiento = Object.fromEntries(
+    Object.entries({
+      utm_source: visita.fuente,
+      utm_medium: visita.medio,
+      utm_campaign: visita.campana,
+      landing_url: visita.entrada.startsWith('/') ? `https://mblcorporacion.es${visita.entrada}` : '',
+    }).filter(([, v]) => v)
+  );
+  const envio = {
+    tipo: 'contacto',
+    nombre: lead.nombre,
+    empresa: lead.empresa,
+    telefono: lead.telefono,
+    email: lead.email || undefined,
+    origen: REDES.includes(visita.fuente) ? 'Redes sociales' : 'Web',
+    campana: campanaCrm(visita),
+    seguimiento: Object.keys(seguimiento).length ? seguimiento : undefined,
+    mensaje: [
+      `Le quita tiempo: ${lead.q1 || '—'}`,
+      `Equipo: ${lead.q2 || '—'}`,
+      `Objetivo: ${lead.q3 || '—'}`,
+      `Sector: ${lead.sector || lead.sector_form || '—'}`,
+      `Prefiere: ${lead.preferencia || '—'}`,
+      lead.extra && `Comentario: ${lead.extra}`,
+      lead.origen && `Visita: ${lead.origen}`,
+    ].filter(Boolean).join('\n'),
+    request_id: randomUUID(),
+  };
+
+  let motivo = '';
+  const limite = Date.now() + 5000; // la persona está esperando la respuesta del formulario
+  for (let intento = 0; intento < 3 && Date.now() < limite; intento++) {
+    let r, cuerpo;
+    try {
+      r = await fetch(process.env.COBROS_CRM_URL || 'https://admin.mblcorporacion.es/api/crm/entrada', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${clave}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(envio),
+        signal: AbortSignal.timeout(Math.max(500, Math.min(3000, limite - Date.now()))),
+      });
+      cuerpo = await r.json().catch(() => ({}));
+    } catch (e) {
+      motivo = 'sin respuesta'; // mismo request_id: si había entrado, no se duplica
+      continue;
+    }
+    if (r.ok) return { ok: true, existente: !!cuerpo.existente };
+    motivo = `${r.status} ${cuerpo.code || ''}`.trim();
+    if (r.status === 400 && cuerpo.campos) {
+      // Un dato que Cobros no admite (un teléfono mal escrito, un origen que ya no existe) no puede
+      // dejar fuera a la persona: se quita ese campo y se manda el resto
+      const malos = Object.keys(cuerpo.campos).map((c) => c.split('.')[0])
+        .filter((c) => ['telefono', 'email', 'origen', 'campana', 'seguimiento'].includes(c) && envio[c]);
+      if (!malos.length) break;
+      for (const c of malos) {
+        if (c === 'telefono' || c === 'email') envio.mensaje += `\n${c} tal como lo escribió: ${envio[c]}`;
+        delete envio[c];
+      }
+      if (!envio.telefono && !envio.email) break;
+      envio.request_id = randomUUID();
+      continue;
+    }
+    if (!['ocupado', 'error', 'no_disponible'].includes(cuerpo.code) && r.status < 500) break;
+    await new Promise((res) => setTimeout(res, 500));
+  }
+  console.error('[lead] no ha entrado en el CRM:', motivo); // sin datos personales
+  return { ok: false, motivo };
+}
+
+const textoCrm = (crm) =>
+  crm.ok ? (crm.existente ? 'ya estaba, apuntada la nueva entrada' : 'ficha creada') : `NO ha entrado (${crm.motivo}). Hay que apuntarlo a mano`;
 
 async function enviarTelegram(lead) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -33,7 +129,8 @@ async function enviarTelegram(lead) {
     `• Objetivo: ${esc(lead.q3)}\n` +
     `• Sector: ${esc(lead.sector || lead.sector_form || 'no indicado')}\n` +
     (lead.extra ? `\n📝 ${esc(lead.extra)}\n` : '') +
-    `\n🌐 Origen: ${esc(lead.origen || 'directo')}`;
+    `\n🌐 Origen: ${esc(lead.origen || 'directo')}` +
+    (lead.crm ? `\n${lead.crm.ok ? '📇' : '⚠️'} CRM: ${esc(textoCrm(lead.crm))}` : '');
 
   const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
@@ -44,6 +141,7 @@ async function enviarTelegram(lead) {
       parse_mode: 'HTML',
       disable_web_page_preview: true,
     }),
+    signal: AbortSignal.timeout(4000),
   });
 
   if (!r.ok) return { ok: false, motivo: `Telegram respondió ${r.status}` };
@@ -67,6 +165,7 @@ async function enviarEmail(lead) {
     ['Sector', lead.sector || lead.sector_form || '—'],
     ['Comentario', lead.extra || '—'],
     ['Origen', lead.origen || 'directo'],
+    ...(lead.crm ? [['CRM', textoCrm(lead.crm)]] : []),
   ]
     .map(
       ([k, v]) =>
@@ -93,6 +192,7 @@ async function enviarEmail(lead) {
         `<table style="width:100%;border-collapse:collapse;font-size:14px">${filas}</table>` +
         `</div>`,
     }),
+    signal: AbortSignal.timeout(4000),
   });
 
   if (!r.ok) return { ok: false, motivo: `Resend respondió ${r.status}` };
@@ -124,17 +224,26 @@ module.exports = async function handler(req, res) {
     q3: clean(body.q3, 200),
     extra: clean(body.extra, 1500),
     origen: clean(body.origen, 400),
+    visita: {
+      fuente: clean(body.visita?.fuente, 60).toLowerCase(),
+      medio: clean(body.visita?.medio, 60),
+      campana: clean(body.visita?.campana, 60),
+      entrada: clean(body.visita?.entrada, 60),
+    },
   };
 
   if (!lead.nombre || !lead.empresa || !lead.telefono) {
     return res.status(400).json({ ok: false, error: 'Faltan campos obligatorios' });
   }
 
+  // Antes que los avisos, para que digan si la ficha está creada. Nunca lanza.
+  lead.crm = await enviarCrm(lead);
+
   const [telegram, email] = await Promise.allSettled([enviarTelegram(lead), enviarEmail(lead)]);
   const ok = (r) => r.status === 'fulfilled' && r.value.ok;
 
-  // Con que UNO de los dos canales llegue, el lead está a salvo.
-  if (!ok(telegram) && !ok(email)) {
+  // Con que UNO de los canales llegue (o la ficha esté en el CRM), el lead está a salvo.
+  if (!ok(telegram) && !ok(email) && !lead.crm?.ok) {
     const motivos = [telegram, email]
       .map((r) => (r.status === 'fulfilled' ? r.value.motivo : r.reason?.message))
       .filter(Boolean)
