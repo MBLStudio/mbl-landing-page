@@ -35,6 +35,8 @@
     'com.facebook.katana': 'facebook', 'com.zhiliaoapp.musically': 'tiktok',
     'com.google.android.gm': 'gmail', 'com.google.android.googlequicksearchbox': 'google'
   };
+  // Short names Meta and others put in their own links (utm_source=ig)
+  var ALIAS = { ig: 'instagram', fb: 'facebook', li: 'linkedin', tt: 'tiktok', yt: 'youtube' };
   var NAMES = {
     instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok',
     youtube: 'YouTube', google: 'Google', bing: 'Bing', chatgpt: 'ChatGPT', whatsapp: 'WhatsApp'
@@ -60,7 +62,8 @@
     function origin(source, medium, campaign) {
       return { source: tidy(source), medium: tidy(medium), campaign: tidy(campaign), entry: entry };
     }
-    if (q.get('utm_source')) return origin(q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign'));
+    var utm = q.get('utm_source');
+    if (utm) return origin(ALIAS[utm.toLowerCase()] || utm, q.get('utm_medium'), q.get('utm_campaign'));
     if (q.get('gclid') || q.get('gbraid') || q.get('wbraid')) return origin('google', 'cpc', '');
 
     var ref = null;
