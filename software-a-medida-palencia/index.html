@@ -88,6 +88,7 @@
   </script>
   <link rel="stylesheet" href="/assets/simple-page.css" />
   <!-- Cookie consent: loads Google Analytics only after the visitor accepts -->
+  <script src="/assets/medicion.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body>
@@ -203,7 +204,7 @@
       <h2>Cuéntanos qué necesitas</h2>
       <p>Dinos qué te quita tiempo o qué te gustaría tener, y en menos de 24 horas te respondemos con una idea y un precio cerrado. Sin compromiso.</p>
       <div class="actions">
-        <a class="btn-primary" href="https://landing.mblcorporacion.es/diagnostico/?utm_source=web&utm_medium=organico&utm_campaign=software-palencia">Cuéntanos qué necesitas →</a>
+        <a class="btn-primary" href="/diagnostico/">Cuéntanos qué necesitas →</a>
         <a class="btn-wa" href="https://wa.me/34746070859" target="_blank" rel="noopener" data-wa>WhatsApp</a>
         <a class="btn-secondary" href="tel:+34746070859">746 07 08 59</a>
       </div>
@@ -248,12 +249,6 @@
   </div>
 </footer>
 
-<script>
-  // WhatsApp taps count as contacts in Analytics (only if the visitor accepted analytics)
-  document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => {
-    if (window.gtag) gtag('event', 'contact', { method: 'whatsapp', page: 'software-palencia' });
-  }));
-</script>
 
   <script>
     // Logo and header background on scroll (same as the home)

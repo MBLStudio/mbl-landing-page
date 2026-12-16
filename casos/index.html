@@ -165,6 +165,7 @@
     @media (max-width: 380px) { header .brand-name { display: none; } }   /* small phones: room for the header button */
   </style>
   <!-- Cookie consent: loads Google Analytics only after the visitor accepts -->
+  <script src="/assets/medicion.js" defer></script>
   <script src="/assets/consent.js" defer></script>
 </head>
 <body>
@@ -309,7 +310,7 @@
         <h2>¿El siguiente caso <em>es el tuyo?</em></h2>
         <p>Si alguno se parece a lo que necesitas, dinos cuál. Nos sirve para empezar a hablar sin rodeos.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://landing.mblcorporacion.es/diagnostico/?utm_source=web&utm_medium=organico&utm_campaign=casos">Cuéntanos qué necesitas →</a>
+          <a class="btn btn-primary" href="/diagnostico/">Cuéntanos qué necesitas →</a>
           <a class="btn btn-wa" href="https://wa.me/34746070859" target="_blank" rel="noopener" data-wa>WhatsApp</a>
           <a class="btn btn-secondary" href="tel:+34746070859">746 07 08 59</a>
         </div>
@@ -387,10 +388,6 @@
       document.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0'; countObs.observe(el); });
     }
 
-    // WhatsApp taps count as contacts in Analytics (only if the visitor accepted analytics)
-    document.querySelectorAll('[data-wa]').forEach(a => a.addEventListener('click', () => {
-      if (window.gtag) gtag('event', 'contact', { method: 'whatsapp', page: 'casos' });
-    }));
   </script>
 
 </body>

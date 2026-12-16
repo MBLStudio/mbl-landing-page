@@ -123,7 +123,7 @@ module.exports = async function handler(req, res) {
     q2: clean(body.q2, 200),
     q3: clean(body.q3, 200),
     extra: clean(body.extra, 1500),
-    origen: clean(body.origen, 200),
+    origen: clean(body.origen, 400),
   };
 
   if (!lead.nombre || !lead.empresa || !lead.telefono) {

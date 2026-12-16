@@ -79,7 +79,8 @@
     } catch (e) { /* storage blocked: the choice applies to this page view only */ }
   }
 
-  function loadAnalytics() {
+  // justAccepted: the visitor has accepted on this page (not on an earlier one)
+  function loadAnalytics(justAccepted) {
     if (!CONFIG.gaId) return;
     window['ga-disable-' + CONFIG.gaId] = false;
     if (gaLoaded) return;
@@ -87,7 +88,9 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', CONFIG.gaId);
+    // Accepted after the entry page: tell GA where the visit really came from (medicion.js)
+    var campaign = justAccepted && window.mblMedicion ? window.mblMedicion.campana() : null;
+    window.gtag('config', CONFIG.gaId, campaign || {});
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.gaId);
@@ -110,8 +113,8 @@
     });
   }
 
-  function apply() {
-    if (state && state.analytics) loadAnalytics();
+  function apply(justAccepted) {
+    if (state && state.analytics) loadAnalytics(justAccepted);
     else if (gaLoaded) stopAnalytics();
   }
 
@@ -196,7 +199,7 @@
 
   function choose(analytics) {
     saveChoice(analytics);
-    apply();
+    apply(true);
     hide();
   }
 
