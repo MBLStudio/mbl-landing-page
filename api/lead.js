@@ -35,6 +35,17 @@ function campanaCrm(visita) {
   return /^[a-z0-9][a-z0-9_-]{1,39}$/i.test(visita.campana) ? `${canal} · ${visita.campana.toLowerCase()}` : canal;
 }
 
+// Nombres exactos de los orígenes en el CRM de MBL. Si allí se renombra uno, hay que cambiarlo aquí.
+const ORIGEN_WEB = 'Formulario mblcorporacion.es';
+function origenCrm({ fuente, medio }) {
+  const pago = /^(cpc|ppc|ads?|paid.*)$/i.test(medio);
+  if (REDES.includes(fuente)) {
+    return pago && ['instagram', 'facebook'].includes(fuente) ? 'Anuncio en Meta (Instagram o Facebook)' : 'Instagram o redes (sin anuncio)';
+  }
+  if (fuente === 'google') return pago ? 'Anuncio en Google' : 'Google (búsqueda o ficha)';
+  return ORIGEN_WEB;
+}
+
 // Contrato: docs/crm/ENTRADA-API.md en el repositorio de Cobros.
 async function enviarCrm(lead) {
   const clave = process.env.COBROS_CRM_CLAVE;
@@ -54,7 +65,7 @@ async function enviarCrm(lead) {
     empresa: lead.empresa,
     telefono: lead.telefono,
     email: lead.email || undefined,
-    origen: REDES.includes(visita.fuente) ? 'Redes sociales' : 'Web',
+    origen: origenCrm(visita),
     campana: campanaCrm(visita),
     seguimiento: Object.keys(seguimiento).length ? seguimiento : undefined,
     mensaje: [
@@ -95,7 +106,9 @@ async function enviarCrm(lead) {
       if (!malos.length) break;
       for (const c of malos) {
         if (c === 'telefono' || c === 'email') envio.mensaje += `\n${c} tal como lo escribió: ${envio[c]}`;
-        delete envio[c];
+        // Sin origen, Cobros pondría el de la clave, que puede no ser el de esta persona
+        if (c === 'origen' && envio.origen !== ORIGEN_WEB) envio.origen = ORIGEN_WEB;
+        else delete envio[c];
       }
       if (!envio.telefono && !envio.email) break;
       envio.request_id = randomUUID();
